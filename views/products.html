@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Produk</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mt-5">Daftar Produk</h1>
+        
+        <table class="table table-striped mt-4">
+            <thead>
+                <tr>
+                    <th>Gambar</th>
+                    <th>Nama Produk</th>
+                    <th>Kategori</th>
+                    <th>Supplier</th>
+                    <th>Stok</th>
+                    <th>Harga</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (products && Array.isArray(products) && products.length > 0) { %>
+                    
+                    <% products.forEach(product => { %>
+                        <tr>
+                            <td>
+                                <img src="http://127.0.0.1:8000/storage/image/<%= product.image %>" alt="<%= product.title %>" style="max-width: 60px; border-radius: 4px;">
+                            </td>
+                            <td><%= product.title %></td>
+                            <td>
+                                <%= (product.category) ? product.category.product_category_name : '-' %>
+                            </td>
+                            <td>
+                                <%= (product.supplier) ? product.supplier.supplier_name : '-' %>
+                            </td>
+                            <td><%= product.stock %></td>
+                            <td>Rp<%= product.price %></td>
+                        </tr>
+                    <% }); %>
+
+                <% } else { %>
+                    <tr>
+                        <td colspan="6" class="text-center">Data tidak ditemukan.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="/" class="btn btn-secondary">Kembali ke Halaman Utama</a>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

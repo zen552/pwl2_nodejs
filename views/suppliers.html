@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Supplier</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mt-5">Daftar Supplier</h1>
+        
+        <table class="table table-striped mt-4">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Supplier</th>
+                    <th>PIC Supplier</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (suppliers && Array.isArray(suppliers) && suppliers.length > 0) { %>
+                    
+                    <% suppliers.forEach(supplier => { %>
+                        <tr>
+                            <td><%= supplier.id %></td>
+                            <td><%= supplier.supplier_name %></td>
+                            <td><%= supplier.pic_supplier %></td>
+                        </tr>
+                    <% }); %>
+
+                <% } else { %>
+                    <tr>
+                        <td colspan="3" class="text-center">Data tidak ditemukan.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="/" class="btn btn-secondary">Kembali ke Halaman Utama</a>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
