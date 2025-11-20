@@ -13,6 +13,7 @@
         <table class="table table-striped mt-4">
             <thead>
                 <tr>
+                    <th>Foto PIC</th>
                     <th>ID</th>
                     <th>Nama Supplier</th>
                     <th>PIC Supplier</th>
@@ -23,6 +24,7 @@
                     
                     <% suppliers.forEach(supplier => { %>
                         <tr>
+                            <td><img src="http://127.0.0.1:8000/storage/<%= supplier.photo %>" alt="<%= supplier.supplier_name %>" style="max-width: 60px; border-radius: 4px;"></td>
                             <td><%= supplier.id %></td>
                             <td><%= supplier.supplier_name %></td>
                             <td><%= supplier.pic_supplier %></td>
